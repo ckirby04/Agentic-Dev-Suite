@@ -1,0 +1,33 @@
+{
+  "name": "devsuite",
+  "version": "1.1.0",
+  "description": "Agentic Dev Suite: Claude Code subagents that plan features, implement plans, plan bug fixes and audit branches, plus /devsuite:branch-audit.",
+  "author": { "name": "ckirby04", "url": "https://github.com/ckirby04" },
+  "homepage": "https://github.com/ckirby04/Agentic-Dev-Suite",
+  "repository": "https://github.com/ckirby04/Agentic-Dev-Suite",
+  "license": "MIT",
+  "agents": [
+    "./audit-agents/audit-orchestrator.md",
+    "./audit-agents/conformance-auditor.md",
+    "./audit-agents/correctness-auditor.md",
+    "./audit-agents/hygiene-compat-auditor.md",
+    "./audit-agents/security-auditor.md",
+    "./audit-agents/test-auditor.md",
+    "./bugfix-planner-agents/bugfix-planner.md",
+    "./bugfix-planner-agents/bug-reproducer.md",
+    "./bugfix-planner-agents/fault-localizer.md",
+    "./bugfix-planner-agents/fix-strategist.md",
+    "./bugfix-planner-agents/root-cause-analyst.md",
+    "./feature-planner-agents/feature-planner.md",
+    "./feature-planner-agents/constraint-verifier.md",
+    "./feature-planner-agents/convention-extractor.md",
+    "./feature-planner-agents/feature-explorer.md",
+    "./feature-planner-agents/plan-architect.md",
+    "./feature-implementer-agents/feature-implementer.md",
+    "./feature-implementer-agents/build-verifier.md",
+    "./feature-implementer-agents/code-implementer.md",
+    "./feature-implementer-agents/plan-reconciler.md",
+    "./feature-implementer-agents/test-author.md"
+  ],
+  "commands": ["./commands/branch-audit.md"]
+}

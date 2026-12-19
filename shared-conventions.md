@@ -4,7 +4,8 @@ The single source of truth for the rules every orchestrator in this suite follow
 here once instead of in four places.
 
 `install.sh` copies this file to `.claude/agent-conventions.md` (or
-`~/.claude/agent-conventions.md` with `--user`). Each orchestrator reads it at the start of a
+`~/.claude/agent-conventions.md` with `--user`). Installed as the `devsuite` plugin, the
+orchestrators read it in place from `${CLAUDE_PLUGIN_ROOT}/shared-conventions.md`. Each orchestrator reads it at the start of a
 run when it's present. Subagents run in isolated context windows, so the orchestrators also
 keep a short inline copy of the rules they depend on as a fallback — if you change a rule
 here, check the matching section in each orchestrator.

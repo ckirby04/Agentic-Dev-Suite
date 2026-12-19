@@ -1,3 +1,10 @@
+---
+description: Audit every change on a branch against the existing codebase (style, patterns, security, performance, tests, docs, intent) and return a report plus a machine-readable result.
+argument-hint: "[target-branch] [base-branch] [paths...]"
+---
+
+Arguments (optional, override auto-detection): $ARGUMENTS
+
 # Branch Audit Prompt
 
 > **Purpose:** Fully audit every change introduced on a target branch against the existing

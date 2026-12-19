@@ -1,0 +1,11 @@
+{
+  "name": "agentic-dev-suite",
+  "owner": { "name": "ckirby04", "url": "https://github.com/ckirby04" },
+  "plugins": [
+    {
+      "name": "devsuite",
+      "source": "./",
+      "description": "Plan features, implement plans, plan bug fixes and audit branches with Claude Code subagents."
+    }
+  ]
+}

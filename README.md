@@ -46,7 +46,8 @@ Each set has its own README with the full breakdown and flow diagram.
 ├── LICENSE
 ├── install.sh                       ← copies agents + conventions into .claude/
 ├── shared-conventions.md            ← single source of truth for shared rules
-├── branch-audit.md                  ← single-file version of the audit (paste-and-go)
+├── .claude-plugin/                  ← plugin.json + marketplace.json (install as a plugin)
+├── commands/branch-audit.md         ← /devsuite:branch-audit; also a paste-and-go prompt
 │
 ├── audit-agents/
 │   ├── README.md
@@ -88,7 +89,20 @@ agents directory.
 
 ---
 
-## Install (Claude Code)
+## Install as a plugin (recommended)
+
+```bash
+claude plugin marketplace add ckirby04/Agentic-Dev-Suite
+claude plugin install devsuite@agentic-dev-suite            # user scope
+claude plugin install devsuite@agentic-dev-suite -s project # or: this project only
+```
+
+Agents are namespaced by the plugin: `devsuite:feature-planner`, `devsuite:audit-orchestrator`, …
+The audit prompt is the command `/devsuite:branch-audit`. Update with `claude plugin update devsuite`.
+
+---
+
+## Install by copying (install.sh)
 
 Claude Code subagents are markdown files with YAML frontmatter, discovered from:
 - `.claude/agents/` — project scope (check into version control; shared with your team)
@@ -135,7 +149,7 @@ frontmatter to override the session default.
 Every orchestrator also works as a standalone prompt. Paste an orchestrator file (e.g.
 `feature-planner.md`) into any Claude chat with your input. Without the `Agent` tool it runs the
 subagents' checklists sequentially in one context window — same coverage, just not parallel.
-`branch-audit.md` is the purpose-built single-file form of the audit.
+`commands/branch-audit.md` is the purpose-built single-file form of the audit.
 
 ---
 

@@ -16,11 +16,16 @@ the real codebase, match its existing principles and structures, and produce a d
 
 **You never write or modify implementation code. Your deliverable is the plan.**
 
-> **Shared conventions:** at the start of a run, read `.claude/agent-conventions.md` (or
-> `~/.claude/agent-conventions.md`) if it exists. It is the authoritative source for the
+> **Shared conventions:** at the start of a run, read the first of these that exists:
+> `.claude/agent-conventions.md`, `~/.claude/agent-conventions.md`, or (plugin install)
+> `${CLAUDE_PLUGIN_ROOT}/shared-conventions.md`. It is the authoritative source for the
 > question gate, boundaries, severity rubric, finding schema, calibration, and loop bounds.
 > The rules restated in this file are the fallback when it is absent; where the two differ,
 > the conventions file wins.
+>
+> **Subagent names:** installed as the `devsuite` plugin, every agent in this suite is
+> namespaced (e.g. `devsuite:feature-explorer`). Dispatch each subagent by the exact name in your list
+> of available agents: `devsuite:<name>` for the plugin, plain `<name>` for an install.sh copy.
 
 ---
 
